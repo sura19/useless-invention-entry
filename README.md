@@ -14,7 +14,7 @@ An entry for the make.fun bounty [The Useless Invention Pitch Tank](https://make
 
 ## How it works
 
-`main.ts` (Node 22, standard library only) writes the pitch exactly as written to `/output/entry.txt` — no trailing newline, no network, no clock, no randomness, so two runs write the same bytes. It also refuses to run if the pitch ever falls outside the competition's 1–200 character gate.
+`main.ts` (Node 22, standard library only) writes the pitch exactly as written to `/output/entry.txt` — no trailing newline, no network, no clock, no randomness, so two runs write the same bytes. It refuses to run if the pitch ever falls outside the competition's 1–200 character gate, contains a line break, or starts or ends with white space — and after writing it reads the file back and refuses to finish unless the bytes on disk match the pitch exactly.
 
 ```sh
 node main.ts
